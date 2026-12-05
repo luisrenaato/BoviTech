@@ -72,11 +72,11 @@ Tudo roda no navegador: não há servidor nem banco de dados por trás do painel
 
 | Tecnologia | Uso |
 |---|---|
-| HTML5 e CSS3 | Estrutura e estilos do painel |
-| JavaScript (puro) | Leitura dos dados, filtros, estatísticas e controle dos gráficos |
-| Chart.js | Gráficos interativos |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="18"> <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="18"> HTML5 e CSS3 | Estrutura e estilos do painel |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="18"> JavaScript (puro) | Leitura dos dados, filtros, estatísticas e controle dos gráficos |
+| <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg" width="18"> Chart.js | Gráficos interativos |
 | chartjs-plugin-datalabels | Rótulos de valores nos gráficos |
-| Google Sheets | Fonte dos dados, lida como CSV publicado |
+| <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/googlesheets.svg" width="18"> Google Sheets | Fonte dos dados, lida como CSV publicado |
 | Google Fonts | Fonte Montserrat |
 
 
