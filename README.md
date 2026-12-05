@@ -6,6 +6,10 @@ Site no ar: [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviT
 
 ![JavaScript](https://img.shields.io/badge/JavaScript--F7DF1E?style=flat&logo=javascript&logoColor=black) ![Chart.js](https://img.shields.io/badge/Chart.js--FF6384?style=flat&logo=chartdotjs&logoColor=white) ![Google Sheets](https://img.shields.io/badge/Google Sheets-fonte de dados-34A853?style=flat&logo=googlesheets&logoColor=white) ![site](https://img.shields.io/badge/site-no_ar-brightgreen?style=flat)
 
+<img src="https://raw.githubusercontent.com/luisrenaato/BoviTech/main/favicon.svg" alt="Logotipo do BoviTech" width="120">
+
+_Logotipo do BoviTech._
+
 ## 📋 Sobre
 
 O BoviTech é o painel de dados de uma pesquisa acadêmica sobre criação de bovinos, reunindo informações sobre rebanho, alimentação, saúde, manejo, ambiente e desempenho dos animais.
