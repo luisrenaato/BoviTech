@@ -94,7 +94,7 @@ _O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e 
 
 ## 👥 Autoria
 
-Projeto acadêmico desenvolvido por Luis Renato, com colaboração de Luis Gustavo.
+Projeto acadêmico desenvolvido por Luis Renato, Thalita Oliveira e Luis Gustavo.
 
 
 ---
