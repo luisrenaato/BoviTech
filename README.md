@@ -14,7 +14,15 @@ _A marca do BoviTech: o boizinho e o nome do projeto, nas cores originais do sit
 
 O BoviTech é o painel de dados de uma pesquisa acadêmica sobre criação de bovinos, reunindo informações sobre rebanho, alimentação, saúde, manejo, ambiente e desempenho dos animais.
 
-As respostas são coletadas por formulário e ficam em uma planilha do Google Sheets. O dashboard lê essa planilha (publicada como CSV) e apresenta os dados em páginas temáticas, com gráficos interativos e um laboratório estatístico — sem servidor e sem banco de dados: tudo roda no navegador.
+De onde vêm os dados:
+
+**Formulário → planilha do Google Sheets → este painel**
+
+1. As respostas da pesquisa são coletadas por um formulário.
+2. Elas ficam guardadas em uma planilha do Google Sheets.
+3. Ao abrir, o painel lê a planilha publicada (em formato CSV) e monta as páginas temáticas, os gráficos interativos e o laboratório estatístico.
+
+Tudo roda no navegador: não há servidor nem banco de dados por trás do painel.
 
 ---
 
@@ -22,7 +30,7 @@ As respostas são coletadas por formulário e ficam em uma planilha do Google Sh
 
 | Funcionalidade | Descrição |
 |---|---|
-| Leitura da planilha | Busca as respostas do Google Sheets como CSV ao abrir e no botão "Atualizar dados" |
+| Leitura da planilha | Lê as respostas do Google Sheets (em CSV) ao abrir a página e ao clicar em "Atualizar dados" |
 | Páginas temáticas | Visão geral, Rebanho, Alimentação, Saúde & manejo, Ambiente e Estatística |
 | Filtros globais | Filtro por qualquer coluna da planilha e por valor, aplicado a todos os gráficos |
 | Gráficos interativos | Cada gráfico pode alternar entre barras, setores, pontos, linhas e ogiva |
