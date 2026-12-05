@@ -85,9 +85,9 @@ Para apontar o dashboard para outra planilha, basta trocar o identificador e o n
 
 ---
 
-![Painel do BoviTech aberto na visão geral](docs/bovitech-layout.png)
+![O painel do BoviTech em funcionamento, com o gráfico mudando de tipo](docs/bovitech-graficos.gif)
 
-_O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e os cartões da visão geral calculados a partir das respostas da planilha._
+_O BoviTech em funcionamento: o painel com os dados reais da pesquisa e o gráfico principal alternando entre barras, setores, pontos, linhas e ogiva._
 
 
 ---
