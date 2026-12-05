@@ -4,7 +4,7 @@ Dashboard web que transforma as respostas de uma pesquisa acadÃªmica sobre criaÃ
 
 Site no ar: [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviTech/)
 
-![JavaScript](https://img.shields.io/badge/JavaScript--F7DF1E?style=flat&logo=javascript&logoColor=black) ![Chart.js](https://img.shields.io/badge/Chart.js--FF6384?style=flat&logo=chartdotjs&logoColor=white) ![Google Sheets](https://img.shields.io/badge/Google Sheets-fonte de dados-34A853?style=flat&logo=googlesheets&logoColor=white) ![site](https://img.shields.io/badge/site-no_ar-brightgreen?style=flat)
+<a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="30" alt="HTML5"></a> <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="30" alt="CSS3"></a> <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="30" alt="JavaScript"></a> <a href="https://www.chartjs.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg" width="30" alt="Chart.js"></a> <a href="https://www.google.com/sheets/about/"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/googlesheets.svg" width="30" alt="Google Sheets"></a>
 
 <img src="docs/bovitech-cabecalho.png" alt="BoviTech: o boizinho e o nome do projeto" width="360">
 
