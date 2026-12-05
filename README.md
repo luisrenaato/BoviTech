@@ -22,6 +22,8 @@ De onde vêm os dados:
 2. Elas ficam guardadas em uma planilha do Google Sheets.
 3. Ao abrir, o painel lê a planilha publicada (em formato CSV) e monta as páginas temáticas, os gráficos interativos e o laboratório estatístico.
 
+A planilha da pesquisa pode ser vista aqui: [Google Sheets — respostas da pesquisa](https://docs.google.com/spreadsheets/d/1IH9S__uyU11xFJYprjBrnsidPENbqzpfXx-cZ51QjhI/edit)
+
 Tudo roda no navegador: não há servidor nem banco de dados por trás do painel.
 
 ---
