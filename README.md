@@ -10,10 +10,6 @@ Site no ar: [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviT
 
 _A marca do BoviTech: o boizinho e o nome do projeto, nas cores originais do site._
 
-<img src="https://raw.githubusercontent.com/luisrenaato/BoviTech/main/favicon.svg" alt="Logotipo do BoviTech" width="120">
-
-_Logotipo do BoviTech._
-
 ## 📋 Sobre
 
 O BoviTech é o painel de dados de uma pesquisa acadêmica sobre criação de bovinos, reunindo informações sobre rebanho, alimentação, saúde, manejo, ambiente e desempenho dos animais.
