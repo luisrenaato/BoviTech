@@ -6,6 +6,10 @@ Site no ar: [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviT
 
 ![JavaScript](https://img.shields.io/badge/JavaScript--F7DF1E?style=flat&logo=javascript&logoColor=black) ![Chart.js](https://img.shields.io/badge/Chart.js--FF6384?style=flat&logo=chartdotjs&logoColor=white) ![Google Sheets](https://img.shields.io/badge/Google Sheets-fonte de dados-34A853?style=flat&logo=googlesheets&logoColor=white) ![site](https://img.shields.io/badge/site-no_ar-brightgreen?style=flat)
 
+<img src="docs/bovitech-cabecalho.png" alt="BoviTech: o boizinho e o nome do projeto" width="360">
+
+_A marca do BoviTech: o boizinho e o nome do projeto, nas cores originais do site._
+
 <img src="https://raw.githubusercontent.com/luisrenaato/BoviTech/main/favicon.svg" alt="Logotipo do BoviTech" width="120">
 
 _Logotipo do BoviTech._
@@ -15,11 +19,6 @@ _Logotipo do BoviTech._
 O BoviTech é o painel de dados de uma pesquisa acadêmica sobre criação de bovinos, reunindo informações sobre rebanho, alimentação, saúde, manejo, ambiente e desempenho dos animais.
 
 As respostas são coletadas por formulário e ficam em uma planilha do Google Sheets. O dashboard lê essa planilha (publicada como CSV) e apresenta os dados em páginas temáticas, com gráficos interativos e um laboratório estatístico — sem servidor e sem banco de dados: tudo roda no navegador.
-
-![Painel do BoviTech aberto na visão geral](docs/bovitech-layout.png)
-
-_O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e os cartões da visão geral calculados a partir das respostas da planilha._
-
 
 ---
 
@@ -86,6 +85,13 @@ _O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e 
 3. É preciso estar conectado à internet: os dados vêm da planilha publicada e as bibliotecas de gráficos vêm de CDN.
 
 Para apontar o dashboard para outra planilha, basta trocar o identificador e o nome da aba nas constantes no início do `app.js`.
+
+
+---
+
+![Painel do BoviTech aberto na visão geral](docs/bovitech-layout.png)
+
+_O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e os cartões da visão geral calculados a partir das respostas da planilha._
 
 
 ---
