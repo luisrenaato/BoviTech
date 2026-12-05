@@ -16,6 +16,10 @@ O BoviTech é o painel de dados de uma pesquisa acadêmica sobre criação de bo
 
 As respostas são coletadas por formulário e ficam em uma planilha do Google Sheets. O dashboard lê essa planilha (publicada como CSV) e apresenta os dados em páginas temáticas, com gráficos interativos e um laboratório estatístico — sem servidor e sem banco de dados: tudo roda no navegador.
 
+![Painel do BoviTech aberto na visão geral](docs/bovitech-layout.png)
+
+_O painel do BoviTech: a barra lateral com a marca e as páginas da pesquisa, e os cartões da visão geral calculados a partir das respostas da planilha._
+
 
 ---
 
