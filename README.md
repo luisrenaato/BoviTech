@@ -112,3 +112,10 @@ Projeto acadêmico desenvolvido por Luis Renato, Thalita Oliveira e Luis Gustavo
 ## 📌 Status
 
 Publicado no GitHub Pages e em uso para a análise dos dados da pesquisa.
+
+
+## Tecnologias
+
+- JavaScript: lógica do painel, leitura dos dados e gráficos.
+- HTML: estrutura das páginas.
+- CSS: estilos, layout e temas claro/escuro.
