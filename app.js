@@ -436,12 +436,23 @@ function setupNavigation() {
 
                     document
                         .querySelectorAll(".nav-button")
-                        .forEach(btn =>
-                            btn.classList.remove("active")
-                        );
+                        .forEach(btn => {
+
+                            btn.classList.remove("active");
+
+                            btn.removeAttribute(
+                                "aria-current"
+                            );
+
+                        });
 
 
                     button.classList.add("active");
+
+                    button.setAttribute(
+                        "aria-current",
+                        "page"
+                    );
 
 
                     document
@@ -619,13 +630,45 @@ async function loadData() {
 
     try {
 
-        const response =
-            await fetch(
-                getSheetURL(),
-                {
-                    cache: "no-store"
-                }
+        const controller =
+            new AbortController();
+
+        const timeoutId =
+            setTimeout(
+                () => controller.abort(),
+                20000
             );
+
+        let response;
+
+        try {
+
+            response =
+                await fetch(
+                    getSheetURL(),
+                    {
+                        cache: "no-store",
+                        signal: controller.signal
+                    }
+                );
+
+        } catch (fetchError) {
+
+            if (fetchError.name === "AbortError") {
+
+                throw new Error(
+                    "A planilha demorou demais para responder. Verifique a conexão e tente atualizar de novo."
+                );
+
+            }
+
+            throw fetchError;
+
+        } finally {
+
+            clearTimeout(timeoutId);
+
+        }
 
 
         if (!response.ok) {
@@ -1064,11 +1107,23 @@ function rebuildFilters() {
 
 
     if (
-        headers.includes(old)
+        old &&
+        [...select.options].some(
+            option => option.value === old
+        )
     ) {
 
         select.value =
             old;
+
+    } else if (old) {
+
+        // A coluna do filtro sumiu na atualização: sem limpar o
+        // estado, a tela mostra "Todos os dados" mas o filtro
+        // antigo continuava valendo por baixo.
+        currentFilterColumn = "";
+        currentFilterValue = "";
+        select.value = "";
 
     }
 
@@ -1121,6 +1176,8 @@ function populateFilterValues() {
         !currentFilterColumn
     ) {
 
+        currentFilterValue = "";
+        select.value = "";
         return;
 
     }
@@ -1168,6 +1225,14 @@ function populateFilterValues() {
 
         select.value =
             currentFilterValue;
+
+    } else if (currentFilterValue) {
+
+        // O valor filtrado não existe mais nos dados novos:
+        // sem limpar, a tela mostra "Todos" e o dashboard
+        // fica vazio pelo filtro fantasma.
+        currentFilterValue = "";
+        select.value = "";
 
     }
 
@@ -1266,6 +1331,8 @@ function buildViewToggle(key) {
                 return (
                     '<button type="button" class="view-toggle-btn' +
                     active +
+                    '" aria-pressed="' +
+                    (type === current) +
                     '" data-type="' +
                     type +
                     '">' +
@@ -1278,7 +1345,7 @@ function buildViewToggle(key) {
 
     return (
         '<div class="view-toggle" data-chart-key="' +
-        key +
+        escapeHTML(key) +
         '">' +
         buttons +
         "</div>"
@@ -1319,12 +1386,19 @@ function wireViewToggle(
 
                     toggleElement
                         .querySelectorAll("button")
-                        .forEach(btn =>
+                        .forEach(btn => {
+
                             btn.classList.toggle(
                                 "active",
                                 btn === button
-                            )
-                        );
+                            );
+
+                            btn.setAttribute(
+                                "aria-pressed",
+                                String(btn === button)
+                            );
+
+                        });
 
                     onChange(type);
 
@@ -2542,6 +2616,8 @@ function renderCategoryPage(
 
                                 <canvas
                                     id="${id}"
+                                    role="img"
+                                    aria-label="Gráfico de ${escapeHTML(shortenHeader(column))}"
                                 ></canvas>
 
                             </div>
@@ -2654,11 +2730,37 @@ function renderVerticalChart(
             );
 
 
-    entries =
-        entries.slice(
-            0,
-            maxCategories
+    // O denominador dos percentuais é o total de respostas da
+    // pergunta, não só o das categorias exibidas. O que passa
+    // do limite vira "Outras respostas" para o gráfico de
+    // setores continuar somando 100%.
+    const totalEntries =
+        entries.reduce(
+            (sum, entry) => sum + entry[1],
+            0
         );
+
+    if (entries.length > maxCategories) {
+
+        const shown =
+            entries.slice(0, maxCategories - 1);
+
+        const rest =
+            entries
+                .slice(maxCategories - 1)
+                .reduce(
+                    (sum, entry) => sum + entry[1],
+                    0
+                );
+
+        // Ordena as exibidas (faixas numéricas em ordem) antes
+        // de anexar "Outras", que não tem chave ordinal.
+        entries = [
+            ...sortChartEntries(shown),
+            ["Outras respostas", rest]
+        ];
+
+    }
 
 
     if (!entries.length) {
@@ -2695,10 +2797,7 @@ function renderVerticalChart(
 
 
     const total =
-        data.reduce(
-            (a,b) => a+b,
-            0
-        );
+        totalEntries;
 
 
     const mode =
@@ -2948,14 +3047,21 @@ function updateStatistics() {
             const answer = String(row[column] ?? '').trim();
             if (answer) frequencies.set(answer, (frequencies.get(answer) || 0) + 1);
         });
-        const entries = [...frequencies.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30);
+        const sortedEntries = [...frequencies.entries()].sort((a, b) => b[1] - a[1]);
+        const totalResponses = sortedEntries.reduce((sum, entry) => sum + entry[1], 0);
+        const entries = sortedEntries.length > 30
+            ? [
+                ...sortedEntries.slice(0, 29),
+                ["Outras respostas", sortedEntries.slice(29).reduce((sum, entry) => sum + entry[1], 0)]
+            ]
+            : sortedEntries;
         renderChartByMode({
             container: document.getElementById('histogramChart').parentElement,
             canvasId: 'histogramChart',
             mode: getChartMode('histogram'),
             labels: entries.map(entry => shortenValue(entry[0])),
             data: entries.map(entry => entry[1]),
-            total: entries.reduce((sum, entry) => sum + entry[1], 0),
+            total: totalResponses,
             datasetLabel: 'Respostas',
             tooltipUnit: 'respostas',
             fullLabels: entries.map(entry => entry[0])
@@ -3301,15 +3407,18 @@ function renderHistogram(
     // histograma agrupe os mesmos dados em intervalos automáticos.
     const normalizedColumn = normalize(column);
     if (normalizedColumn.includes("quantidade de gado")) {
+        // Faixas contíguas (limite inferior exclusivo): valor
+        // abaixo de 10 ou fracionário (ex.: 50,5) não pode
+        // sumir do histograma — a soma das faixas é sempre N.
         const ranges = [
-            { label: "10–50", min: 10, max: 50 },
-            { label: "51–100", min: 51, max: 100 },
-            { label: "101–200", min: 101, max: 200 },
-            { label: "201–500", min: 201, max: 500 },
-            { label: "501+", min: 501, max: Infinity }
+            { label: "Até 50", min: -Infinity, max: 50 },
+            { label: "51–100", min: 50, max: 100 },
+            { label: "101–200", min: 100, max: 200 },
+            { label: "201–500", min: 200, max: 500 },
+            { label: "501+", min: 500, max: Infinity }
         ];
         labels = ranges.map(range => range.label);
-        counts = ranges.map(range => values.filter(value => value >= range.min && value <= range.max).length);
+        counts = ranges.map(range => values.filter(value => value > range.min && value <= range.max).length);
     } else if (min === max) {
 
         labels = [String(min)];
@@ -3423,34 +3532,27 @@ function renderFrequencyTable(
         );
 
 
-    const frequencies = {};
+    // Chave numérica de verdade: ordenar pelo texto formatado
+    // em pt-BR ("1.000,5") quebrava a ordem da tabela.
+    const frequencies = new Map();
 
 
     values.forEach(
         value => {
 
-            const key =
-                formatNumber(value);
-
-
-            frequencies[key] =
-                (
-                    frequencies[key] ||
-                    0
-                ) + 1;
+            frequencies.set(
+                value,
+                (frequencies.get(value) || 0) + 1
+            );
 
         }
     );
 
 
     const entries =
-        Object.entries(
-            frequencies
-        )
+        [...frequencies.entries()]
         .sort(
-            (a,b) =>
-                Number(a[0]) -
-                Number(b[0])
+            (a,b) => a[0] - b[0]
         );
 
 
@@ -3492,7 +3594,7 @@ function renderFrequencyTable(
                 <tr>
 
                     <td>
-                        ${value}
+                        ${formatNumber(value)}
                     </td>
 
                     <td>
@@ -3819,6 +3921,37 @@ function getNumericValues(
 }
 
 
+/*
+   Converte um token numérico em pt-BR: "1.000" e "1.000,50"
+   usam ponto como separador de milhar (igual ao
+   extractFirstNumber); "1,5" e "1.5" são decimais.
+*/
+
+function parsePtBrNumber(token) {
+
+    let text = String(token).trim();
+
+    if (/^[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(text)) {
+
+        text = text
+            .replace(/\./g, "")
+            .replace(",", ".");
+
+    } else {
+
+        text = text.replace(",", ".");
+
+    }
+
+    const number = Number(text);
+
+    return Number.isFinite(number)
+        ? number
+        : null;
+
+}
+
+
 function parseNumber(
     value
 ) {
@@ -3854,7 +3987,7 @@ function parseNumber(
                 " "
             )
             .replace(
-                /kg|ha|%|cm|m|mm|l|litros?/gi,
+                /kg|ha|%|cm|mm|litros?|\bm\b|\bl\b/gi,
                 " "
             )
             .replace(
@@ -3864,9 +3997,48 @@ function parseNumber(
             .trim();
 
 
+    const tokenPattern =
+        "[+-]?(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:[.,]\\d+)?|[.,]\\d+)";
+
+
+    // Faixa ("10-50", "10–50", "10 a 50", "entre 10 e 50") vale
+    // pelo ponto médio. Antes, "10-50" virava a média de 10 e
+    // -50 = -20 e corrompia as estatísticas.
+    const rangeMatch =
+        normalized.match(
+            new RegExp(
+                "(?:entre\\s+)?(" + tokenPattern + ")\\s*(?:[-–—]|\\ba\\b|\\be\\b)\\s*(" + tokenPattern + ")",
+                "i"
+            )
+        );
+
+
+    if (rangeMatch) {
+
+        const rest =
+            normalized.replace(rangeMatch[0], " ");
+
+        // Outro número fora da faixa (ex.: data "2026-12-17")
+        // não é uma faixa simples: não inventa estatística.
+        if (/\d/.test(rest)) {
+            return null;
+        }
+
+        const start = parsePtBrNumber(rangeMatch[1]);
+        const end = parsePtBrNumber(rangeMatch[2]);
+
+        if (start === null || end === null) {
+            return null;
+        }
+
+        return (start + end) / 2;
+
+    }
+
+
     const numericMatches =
         normalized.match(
-            /[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)/g
+            new RegExp(tokenPattern, "g")
         );
 
 
@@ -3875,45 +4047,15 @@ function parseNumber(
     }
 
 
-    const numbers =
-        numericMatches.map(
-            value =>
-                Number(
-                    value.replace(
-                        ",",
-                        "."
-                    )
-                )
-        );
-
-
-    if (
-        numbers.length > 1 &&
-        numbers.every(
-            number =>
-                Number.isFinite(number)
-        )
-    ) {
-
-        return (
-            numbers.reduce(
-                (sum, number) =>
-                    sum + number,
-                0
-            ) /
-            numbers.length
-        );
-
+    // Mais de um número sem ser faixa ("10 vacas e 5 bois" sem
+    // o "entre") não tem um valor único: melhor ficar fora da
+    // estatística do que entrar com uma média inventada.
+    if (numericMatches.length > 1) {
+        return null;
     }
 
 
-    const number =
-        numbers[0];
-
-
-    return Number.isFinite(number)
-        ? number
-        : null;
+    return parsePtBrNumber(numericMatches[0]);
 
 }
 

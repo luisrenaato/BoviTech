@@ -3,6 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F3D2E">
+<meta name="description" content="Dashboard de pesquisa acadêmica sobre criação de bovinos: gráficos, filtros e estatística.">
+<meta property="og:title" content="BoviTech — Dashboard do Rebanho">
+<meta property="og:description" content="Dashboard de pesquisa acadêmica sobre criação de bovinos: gráficos, filtros e estatística.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luisrenaato.github.io/BoviTech/">
+<meta property="og:image" content="https://luisrenaato.github.io/BoviTech/docs/bovitech-layout.png">
 
     <title>BoviTech — Dashboard do Rebanho</title>
 
@@ -28,10 +35,10 @@
     </script>
 
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
 
     <!-- Plugin de labels -->
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 </head>
 
 <body>
@@ -77,7 +84,7 @@
             NAVEGAÇÃO
         </div>
 
-        <button class="nav-button active" data-page="overview">
+        <button class="nav-button active" data-page="overview" aria-current="page">
             Visão geral
         </button>
 
@@ -239,7 +246,7 @@
                     </div>
 
                     <div class="chart-container overview-category-chart">
-                        <canvas id="mainCategoryChart"></canvas>
+                        <canvas id="mainCategoryChart" role="img" aria-label="Gráfico de barras da distribuição das categorias das respostas"></canvas>
                     </div>
 
                 </div>
@@ -369,7 +376,7 @@
 
             <div class="paper-card">
 
-                <label class="field-label">
+                <label class="field-label" for="statVariable">
                     Escolha uma variável numérica
                 </label>
 
@@ -402,7 +409,7 @@
                     </div>
 
                     <div class="chart-container">
-                        <canvas id="histogramChart"></canvas>
+                        <canvas id="histogramChart" role="img" aria-label="Histograma da distribuição dos valores das respostas"></canvas>
                     </div>
 
                 </div>
@@ -473,7 +480,7 @@
     </button>
 
 
-    <script src="app.js"></script>
+    <script defer src="app.js"></script>
 
 </body>
 </html>
