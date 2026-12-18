@@ -2,7 +2,9 @@
 
 Dashboard web que transforma as respostas de uma pesquisa acadêmica sobre criação de bovinos em gráficos, filtros e análises estatísticas.
 
-Site no ar: [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviTech/)
+**Site no ar:** [luisrenaato.github.io/BoviTech](https://luisrenaato.github.io/BoviTech/)
+
+> **Em uma frase:** as respostas da pesquisa entram por formulário, moram numa planilha e viram gráficos e estatística aqui — sem servidor, direto no navegador.
 
 <a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="30" alt="HTML5"></a> <a href="https://developer.mozilla.org/pt-BR/docs/Web/CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="30" alt="CSS3"></a> <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="30" alt="JavaScript"></a> <a href="https://www.chartjs.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chartjs/chartjs-original.svg" width="30" alt="Chart.js"></a> <a href="https://www.google.com/sheets/about/"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/googlesheets.svg" width="30" alt="Google Sheets"></a>
 
@@ -65,6 +67,7 @@ Tudo roda no navegador: não há servidor nem banco de dados por trás do painel
 | `app.js` | Toda a lógica: leitura do CSV, filtros, gráficos, temas e o laboratório estatístico |
 | `style.css` | Estilos do painel, dos gráficos e dos temas claro e escuro |
 | `favicon.svg` / `favicon.ico` | Ícone do site (a marca da vaca, também usada no cabeçalho) |
+| `docs/` | Imagens deste README: cabeçalho da marca, captura do layout e GIF dos gráficos |
 | `README.md` | Este arquivo |
 
 
@@ -100,11 +103,26 @@ Para apontar o dashboard para outra planilha, basta trocar o identificador e o n
 _O BoviTech em funcionamento: o painel com os dados reais da pesquisa e o gráfico principal alternando entre barras, setores, pontos, linhas e ogiva._
 
 
+![Layout do painel do BoviTech](docs/bovitech-layout.png)
+
+_O layout do painel: navegação lateral, filtros globais e a área de gráficos._
+
+---
+
+## ⚠️ Limitações conhecidas
+
+- O painel depende da planilha publicada no Google Sheets e de conexão com a internet (dados e bibliotecas via CDN); sem rede, ele não carrega.
+- Não há servidor nem banco de dados: quem controla a planilha controla os dados exibidos.
+- As análises refletem as respostas coletadas até o momento da atualização — não é uma base em tempo real.
+
 ---
 
 ## 👥 Autoria
 
-Projeto acadêmico desenvolvido por Luis Renato, Thalita Oliveira e Luis Gustavo.
+Projeto acadêmico desenvolvido por Luis Renato Silva Fernandes, Thalita Oliveira e Luis Gustavo.
+
+- GitHub: [@luisrenaato](https://github.com/luisrenaato)
+- E-mail: luisrenaatodev@gmail.com
 
 
 ---
@@ -112,3 +130,7 @@ Projeto acadêmico desenvolvido por Luis Renato, Thalita Oliveira e Luis Gustavo
 ## 📌 Status
 
 Publicado no GitHub Pages e em uso para a análise dos dados da pesquisa.
+
+## 📄 Licença
+
+Projeto acadêmico, sem licença aberta definida até o momento. Para reutilizar o código ou os dados, fale com os autores.
