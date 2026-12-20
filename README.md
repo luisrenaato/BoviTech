@@ -126,3 +126,6 @@ A página é `pt-BR`, com título "BoviTech — Dashboard do Rebanho" e favicon 
 
 **E se a planilha falhar ao carregar ou atualizar?**
 A leitura busca o CSV publicado sem cache (`cache: "no-store"`). Se a atualização falhar e já houver dados na tela, o painel mantém tudo visível e avisa "Falha ao atualizar — exibindo os dados anteriores"; se ainda não houver dado nenhum, mostra a tela de erro pedindo para verificar se a planilha está publicada para a Web. A coluna de e-mail da planilha é descartada antes de montar os dados, então ela não aparece no painel.
+
+**O painel respeita quem prefere menos movimento?**
+Sim. Com `prefers-reduced-motion: reduce` ativo no sistema, o CSS desliga a rolagem suave e as animações da dica de rolagem e do carregamento, e o JavaScript troca a rolagem suave do botão de descer por rolagem imediata (`behavior: "auto"`).
