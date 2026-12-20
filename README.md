@@ -123,3 +123,6 @@ Sim. Ao trocar o tema, a escolha é gravada no navegador (`localStorage`, chave 
 
 **Como a aba do navegador identifica o painel?**
 A página é `pt-BR`, com título "BoviTech — Dashboard do Rebanho" e favicon próprio (`favicon.svg`, com `favicon.ico` de reserva). Ainda não há `meta description` nem `theme-color`, então a prévia ao compartilhar o link usa só o título.
+
+**E se a planilha falhar ao carregar ou atualizar?**
+A leitura busca o CSV publicado sem cache (`cache: "no-store"`). Se a atualização falhar e já houver dados na tela, o painel mantém tudo visível e avisa "Falha ao atualizar — exibindo os dados anteriores"; se ainda não houver dado nenhum, mostra a tela de erro pedindo para verificar se a planilha está publicada para a Web. A coluna de e-mail da planilha é descartada antes de montar os dados, então ela não aparece no painel.
