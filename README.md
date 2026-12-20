@@ -112,3 +112,14 @@ Projeto acadêmico desenvolvido por Luis Renato, Thalita Oliveira e Luis Gustavo
 ## 📌 Status
 
 Publicado no GitHub Pages e em uso para a análise dos dados da pesquisa.
+
+
+---
+
+## ❓ Perguntas frequentes
+
+**O tema escuro fica salvo?**
+Sim. Ao trocar o tema, a escolha é gravada no navegador (`localStorage`, chave `bovitech-tema`) e reaplicada antes de a página desenhar, para não "piscar" o tema claro ao abrir. Limpar os dados do site no navegador apaga essa preferência.
+
+**Como a aba do navegador identifica o painel?**
+A página é `pt-BR`, com título "BoviTech — Dashboard do Rebanho" e favicon próprio (`favicon.svg`, com `favicon.ico` de reserva). Ainda não há `meta description` nem `theme-color`, então a prévia ao compartilhar o link usa só o título.
